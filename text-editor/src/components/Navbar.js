@@ -1,5 +1,6 @@
 import React from 'react'
 import PropTypes from 'prop-types'
+import { Link } from "react-router";
 
 
  function Navbar({
@@ -14,7 +15,7 @@ import PropTypes from 'prop-types'
   return(
   <nav className="navbar md:navbar-expand bg-1 ">
 <div className="container-fluid">
-  <a className="navbar-brand" href="/">{title_0}</a>
+  <Link className="navbar-brand" to="/">{title_0}</Link>
   <button className="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
     <span className="navbar-toggler-icon" aria-hidden="true"></span>
   </button>
@@ -22,18 +23,18 @@ import PropTypes from 'prop-types'
     <div className="drawer-body mb-2 md:mb-0">
       <ul className="nav navbar-nav me-auto">
         <li className="nav-item">
-          <a className="nav-link active" aria-current="page" href="/">{title_1}</a>
+          <Link className="nav-link" to="/">{title_1}</Link>
         </li>
         <li className="nav-item">
-          <a className="nav-link" href="/">{title_2}</a>
+          <Link className="nav-link" to="/about">{title_2}</Link>
         </li>
         <li className="nav-item">
-          <a className="nav-link" href="/">{title_3}</a>
+          <Link className="nav-link" to="/help">{title_3}</Link>
         </li>
       </ul>
     </div>
   </dialog>
-  <button type="button" className={`btn btn-sm ${mode === 'light' ? 'btn-dark' : 'btn-light'} ms-auto`} aria-label="Light theme" onClick={toggleTheme}>
+  <button type="button" className={`btn btn-sm ${mode === 'light' ? 'btn-dark' : 'btn-light'} ms-auto`} aria-label={mode === 'light' ? 'Switch to dark theme' : 'Switch to light theme'} onClick={toggleTheme}>
   <i className={`bi ${mode === 'light' ? 'bi-moon-stars' : 'bi-sun'}`}></i>
   </button>
 </div>

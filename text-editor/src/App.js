@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Form from './components/Form';
 import About from './components/About';
 import Alert from './components/Alert';
+import { BrowserRouter, Route, Routes } from "react-router";
 
 function App() {
   const [theme,setTheme] = useState("dark");
@@ -26,14 +27,18 @@ function App() {
     showAlert("Theme changed to "+(theme==='light'? "dark": "light")+".","success");
   };
   return (
-    <>
+    <BrowserRouter>
+    
     <Navbar title_0="TextEditor" title_1="Home" title_2="About Us" title_3="Help" mode={theme} toggleTheme={toggleTheme}/>
     <Alert alert = {alert}/>
     <div className="container">
-    <Form showAlert={showAlert} label = "Input Text Here" placeholder = "Write here."/>
+      <Routes>
+        <Route exact path="/" element={<Form showAlert={showAlert} label = "Input Text Here" placeholder = "Write here."/>} />
+        <Route exact path="/home" element={<Form showAlert={showAlert} label = "Input Text Here" placeholder = "Write here."/>} />
+        <Route exact path="/about" element={<About/>} />
+      </Routes>
     </div>
-    <About/>
-    </>
+    </BrowserRouter>
   );
 }
 
