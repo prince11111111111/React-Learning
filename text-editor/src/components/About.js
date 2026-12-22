@@ -1,5 +1,3 @@
-import React from 'react'
-
 function About() {
   return (
     <div className="container ">
@@ -7,29 +5,29 @@ function About() {
         <div className="accordion">
             <details className="accordion-item" name="accordionExample" open>
                 <summary className="accordion-header">
-                    Accordion Item #1
+                    What is TextEditor?
                     <svg className="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="m2 5 6 6 6-6"/></svg>
                 </summary>
             <div className="accordion-body">
-            <strong>This is the first item’s accordion body.</strong> It is shown by default because the <code>open</code> attribute is present. The native <code>&lt;details&gt;</code> element handles all the show/hide logic without any JavaScript. You can put any HTML content within the <code>.accordion-body</code>.
+            <p>TextEditor allows you to analyze and modify the text you enter. You can change it to UPPERCASE, lowercase, remove extra spaces, find any emails present in the text, see the word and character count and also see how long it would take an average person to read the entire text.</p> 
             </div>
             </details>
             <details className="accordion-item" name="accordionExample">
             <summary className="accordion-header">
-            Accordion Item #2
+            Why TextEditor
             <svg className="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="m2 5 6 6 6-6"/></svg>
             </summary>
             <div className="accordion-body">
-            <strong>This is the second item’s accordion body.</strong> The <code>name</code> attribute groups this with other accordion items. When you open this item, any other open item in the same group will close automatically.
+            <p>I built this tool in my react learning journey. This the first thing I have built using react where i got to learn about basics of react, useState, useEffect and routing</p> 
             </div>
             </details>
             <details className="accordion-item" name="accordionExample">
             <summary className="accordion-header">
-            Accordion Item #3
+            Who am I?
             <svg className="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="m2 5 6 6 6-6"/></svg>
             </summary>
             <div className="accordion-body">
-            <strong>This is the third item’s accordion body.</strong> This exclusive accordion behavior is built into the browser—no Bootstrap JavaScript required. Just use matching <code>name</code> attributes on your <code>&lt;details&gt;</code> elements.
+            <p>My name is Prince Negi and currently I am final year CSE student at VIT Bhopal. I wish to learn a lot more about react in the upcoming time. Thank you for your time.</p>
             </div>
             </details>
         </div>

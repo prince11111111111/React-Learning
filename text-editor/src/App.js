@@ -1,9 +1,10 @@
 import './App.css';
-import React, { useState,useEffect } from 'react';
+import { useState,useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Form from './components/Form';
 import About from './components/About';
 import Alert from './components/Alert';
+import Help from './components/Help';
 import { BrowserRouter, Route, Routes } from "react-router";
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-bs-theme', theme);
   }, [theme]);
+
   const toggleTheme = () => {
     setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
     showAlert("Theme changed to "+(theme==='light'? "dark": "light")+".","success");
@@ -36,6 +38,7 @@ function App() {
         <Route exact path="/" element={<Form showAlert={showAlert} label = "Input Text Here" placeholder = "Write here."/>} />
         <Route exact path="/home" element={<Form showAlert={showAlert} label = "Input Text Here" placeholder = "Write here."/>} />
         <Route exact path="/about" element={<About/>} />
+        <Route exact path="/help" element={<Help/>} />
       </Routes>
     </div>
     </BrowserRouter>

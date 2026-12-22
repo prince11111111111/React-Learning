@@ -1,4 +1,4 @@
-import React,{useState,useEffect} from 'react'
+import {useState} from 'react'
 import './Form.css';
 
 
@@ -48,6 +48,12 @@ function Form({
             showAlert("No Emails found.","warning");
         }
     }
+
+    const handleRemoveSpaces = () =>{
+        console.log("Remove spaces called.");
+        const textArr = text.split(" ");
+        setText(textArr.filter(ele => ele!=="").join(" "));
+    }
   return (
     <>
         <div className="form-field my-5 ">
@@ -57,12 +63,13 @@ function Form({
         <div className="buttons">
         <button className="btn btn-solid theme-primary" onClick={handleUpperCase} >UPPER CASE</button>
         <button className="btn btn-solid theme-primary" onClick={handleLowerCase}>lower case</button>
+        <button className="btn btn-solid theme-primary" onClick={handleRemoveSpaces}>Remove Extra Spaces</button>
         <button className="btn btn-solid theme-primary" onClick={handleFindEmails}>Find Emails</button>
         <button type="button" className="btn-outline theme-danger" onClick={handleClear}>Clear Text</button>
         </div>
         <div className="container my-5">
-            <h4>Your text contians {text.length==0? 0:text.trim().split(" ").length} words and {text.length} characters.</h4>
-            <h4>Average reading time: {text.length==0? 0:Math.floor((text.trim().split(" ").length)/183)} mins and {text.length==0? 0:Math.floor((((text.trim().split(" ").length)%183)/183)*60)} secs</h4>
+            <h4>Your text contains {text.length===0? 0:text.trim().split(" ").length} words and {text.length} characters.</h4>
+            <h4>Average reading time: {text.length===0? 0:Math.floor((text.trim().split(" ").length)/183)} mins and {text.length===0? 0:Math.floor((((text.trim().split(" ").length)%183)/183)*60)} secs</h4>
             <h3>Your Text:</h3>
             <p>{text}</p>
         </div>
